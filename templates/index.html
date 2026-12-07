@@ -1,0 +1,241 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventEase | College Event Registration System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #333;
+        }
+        nav {
+            background: #24245c;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav h2 {
+            color: white;
+            font-size: 27px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #ffcc70;
+        }
+        .hero {
+            background: linear-gradient(135deg, #24245c, #6655a8);
+            min-height: 430px;
+            margin: 35px auto;
+            width: 90%;
+            border-radius: 15px;
+            padding: 70px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+        .hero h3 {
+            color: #ffcc70;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 650px;
+            margin-bottom: 30px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            padding: 14px 28px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .register-btn {
+            background: #ffcc70;
+            color: #24245c;
+        }
+        .student-btn {
+            background: white;
+            color: #24245c;
+        }
+        .admin-btn {
+            border: 2px solid white;
+            color: white;
+        }
+        .btn:hover {
+            opacity: 0.85;
+        }
+        .section-title {
+            text-align: center;
+            color: #24245c;
+            margin: 45px 0 30px;
+            font-size: 30px;
+        }
+        .features {
+            width: 90%;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        .feature-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .feature-card h3 {
+            color: #24245c;
+            margin: 15px 0;
+        }
+        .feature-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+        .feature-icon {
+            font-size: 40px;
+        }
+        .about {
+            background: white;
+            width: 90%;
+            margin: 45px auto;
+            padding: 35px;
+            text-align: center;
+            border-radius: 12px;
+        }
+        .about h2 {
+            color: #24245c;
+            margin-bottom: 15px;
+        }
+        .about p {
+            color: #666;
+            line-height: 1.8;
+        }
+        footer {
+            background: #24245c;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
+        }
+        @media(max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+            nav a {
+                margin: 8px;
+            }
+            .hero h1 {
+                font-size: 30px;
+            }
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h2>EventEase</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/register">Register</a>
+            <a href="/student-login">Student Login</a>
+            <a href="/admin-login">Admin Login</a>
+            <a href="/events">Events</a>
+        </div>
+    </nav>
+    <section class="hero">
+        <h3>Welcome to EventEase</h3>
+        <h1>Your Campus, Your Events!</h1>
+        <p>
+            Discover exciting college events, participate in
+            workshops, seminars and competitions. Connect with
+            students, explore new opportunities and make your
+            college life memorable with EventEase.
+        </p>
+        <div class="hero-buttons">
+            <a href="/register" class="btn register-btn">
+                Student Registration
+            </a>
+            <a href="/student-login" class="btn student-btn">
+                Student Login
+            </a>
+            <a href="/admin-login" class="btn admin-btn">
+                Admin Login
+            </a>
+        </div>
+    </section>
+    <h2 class="section-title">Explore EventEase</h2>
+    <section class="features">
+        <div class="feature-card">
+            <div class="feature-icon">🎉</div>
+            <h3>Discover Events</h3>
+            <p>
+                Explore upcoming college events,
+                workshops, seminars and competitions.
+            </p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>Easy Registration</h3>
+            <p>
+                Register for your favourite college events
+                through a simple registration process.
+            </p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📅</div>
+            <h3>Manage Registrations</h3>
+            <p>
+                View your registered events and keep track
+                of upcoming college activities.
+            </p>
+        </div>
+    </section>
+    <section class="about">
+        <h2>About EventEase</h2>
+        <p>
+            EventEase is a College Event Registration System
+            designed to simplify college event management.
+            Students can discover and register for events,
+            while administrators can manage college activities
+            through a centralized platform.
+        </p>
+    </section>
+    <footer>
+        <p>&copy; 2026 EventEase. College Event Registration System.</p>
+    </footer>
+</body>
+</html>
+

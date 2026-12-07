@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - EventEase</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            color: #333;
+        }
+        nav {
+            background: #24245c;
+            padding: 18px 40px;
+            color: white;
+        }
+        .container {
+            max-width: 650px;
+            margin: 50px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+        h2 {
+            color: #24245c;
+            margin-bottom: 25px;
+        }
+        .detail {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .detail strong {
+            display: inline-block;
+            width: 120px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            background: #24245c;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <h2>EventEase - My Profile</h2>
+</nav>
+<div class="container">
+    <h2>Student Profile</h2>
+    <div class="detail">
+        <strong>Name:</strong> {{ user.name }}
+    </div>
+    <div class="detail">
+        <strong>Email:</strong> {{ user.email }}
+    </div>
+    <div class="detail">
+        <strong>Role:</strong> {{ user.role }}
+    </div>
+    <a href="/student-dashboard">Back to Dashboard</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Registrations - EventEase</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+        }
+        .event-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+        .event-card h2 {
+            color: #2563eb;
+        }
+        .empty {
+            text-align: center;
+            color: #666;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        a {
+            text-decoration: none;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <h1>My Event Registrations</h1>
+    <div class="container">
+        {% if registrations %}
+            {% for registration in registrations %}
+                <div class="event-card">
+                    <h2>{{ registration.event.title }}</h2>
+                    <p>
+                        <strong>Description:</strong>
+                        {{ registration.event.description }}
+                    </p>
+                    <p>
+                        <strong>Date:</strong>
+                        {{ registration.event.date }}
+                    </p>
+                    <p>
+                        <strong>Location:</strong>
+                        {{ registration.event.location }}
+                    </p>
+                    <p>
+                        <strong>Registered At:</strong>
+                        {{ registration.registered_at }}
+                    </p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">
+                <h2>No Registrations Yet</h2>
+                <p>You have not registered for any events.</p>
+            </div>
+        {% endif %}
+        <p style="text-align:center;">
+            <a href="/events">Back to Events</a>
+        </p>
+    </div>
+</body>
+</html>

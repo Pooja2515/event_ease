@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Events - EventEase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #333;
+        }
+        nav {
+            background: #24245c;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav h2 {
+            color: white;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #ffcc70;
+        }
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .heading h1 {
+            color: #24245c;
+            margin-bottom: 10px;
+        }
+        .heading p {
+            color: #777;
+        }
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .event-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+        .event-card h2 {
+            color: #24245c;
+            margin-bottom: 15px;
+        }
+        .category {
+            display: inline-block;
+            background: #eeeefe;
+            color: #24245c;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+        .event-card p {
+            margin-bottom: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+        .event-card strong {
+            color: #333;
+        }
+        .btn {
+            display: inline-block;
+            background: #24245c;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            border: none;
+            margin-top: 12px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .btn:hover {
+            background: #41418a;
+        }
+        .empty-message {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 10px;
+            color: #777;
+        }
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h2>EventEase</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/student-dashboard">Dashboard</a>
+            <a href="/my-registrations">My Registrations</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="heading">
+            <h1>Explore College Events</h1>
+            <p>Discover exciting events happening at your college!</p>
+        </div>
+        {% if events %}
+            <div class="event-grid">
+                {% for event in events %}
+                    <div class="event-card">
+                        <h2>{{ event.title }}</h2>
+                        <p>{{event.description}}</p>
+                        <p>
+                            <strong>Date:</strong>
+                            {{event.date.strftime('%d-%m-%Y')}}
+                        </p>
+                        <p>
+                            <strong>Venue:</strong>
+                            {{event.location}}
+                        </p>
+                        <p>
+                            <strong>Available Seats:</strong>
+                            {{event.capacity}}
+                        </p>
+                        <form action="/events/{{ event.id }}/register" method="POST">
+                            <button type="submit" class="btn">
+                                Register Now
+                            </button>
+                        </form>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-message">
+                <h2>No Events Available</h2>
+                <p>Currently, there are no college events to display.</p>
+                <p>Please check again later!</p>
+            </div>
+        {% endif %}
+    </div>
+    <footer>
+        <p>© 2026 EventEase - College Event Registration System</p>
+    </footer>
+</body>
+</html>

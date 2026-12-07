@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registrations - EventEase</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            color: #333;
+        }
+        nav {
+            background: #24245c;
+            padding: 20px 40px;
+            color: white;
+        }
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+        h2 {
+            color: #24245c;
+            margin-bottom: 25px;
+        }
+        .table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            overflow-x: auto;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+        th {
+            background: #24245c;
+            color: white;
+        }
+        tr:hover {
+            background: #f5f5ff;
+        }
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #24245c;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <h2>EventEase - Admin</h2>
+</nav>
+<div class="container">
+    <h2>Student Registrations</h2>
+    <div class="table-container">
+        {% if registrations %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Registration ID</th>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>Event Name</th>
+                    <th>Registered At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for registration in registrations %}
+                <tr>
+                    <td>{{ registration.id }}</td>
+                    <td>{{ registration.user.name }}</td>
+                    <td>{{ registration.user.email }}</td>
+                    <td>{{ registration.event.title }}</td>
+                    <td>{{ registration.registered_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty">
+            <h3>No Student Registrations Yet</h3>
+            <p>Student registrations will appear here.</p>
+        </div>
+        {% endif %}
+
+    </div>
+    <a href="/admin-dashboard" class="btn">
+        Back to Admin Dashboard
+    </a>
+</div>
+</body>
+</html>
